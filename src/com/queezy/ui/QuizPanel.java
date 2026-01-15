@@ -142,6 +142,7 @@ public class QuizPanel extends JPanel {
     }
 
     public void loadFirstQuestion() {
+        lblTitle.setText(quizService.getCurrentQuizTitle());
         updateUiForCurrentQuestion();
     }
 
@@ -198,6 +199,10 @@ public class QuizPanel extends JPanel {
             for (JToggleButton btn : optionButtons) {
                 btn.setFont(Assets.primaryFont(14f));
                 btn.setBackground(new Color(25, 27, 42));
+                btn.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(new Color(60, 70, 100)),
+                        BorderFactory.createEmptyBorder(8, 12, 8, 12)
+                ));
             }
             updateUiForCurrentQuestion();
         }
@@ -207,16 +212,19 @@ public class QuizPanel extends JPanel {
         Question q = quizService.getCurrentQuestion();
         if (q == null) return;
 
-        lblQuestion.setText(q.getText());
+        lblQuestion.setText(q.getQuestion());
 
+        String[] options = q.getOptions();
         for (int i = 0; i < optionButtons.length; i++) {
-            String text = i < q.getOptions().size()
-                    ? q.getOptions().get(i)
-                    : "";
+            String text = i < options.length ? options[i] : "";
             optionButtons[i].setText(text);
             optionButtons[i].setSelected(false);
             optionButtons[i].setFont(Assets.primaryFont(14f));
             optionButtons[i].setBackground(new Color(25, 27, 42));
+            optionButtons[i].setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(new Color(60, 70, 100)),
+                    BorderFactory.createEmptyBorder(8, 12, 8, 12)
+            ));
         }
 
         int current = quizService.getCurrentQuestionNumber();

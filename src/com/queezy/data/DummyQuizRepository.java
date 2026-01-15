@@ -3,7 +3,6 @@ package com.queezy.data;
 import com.queezy.model.Question;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -23,80 +22,80 @@ public class DummyQuizRepository implements QuizRepository {
         questions.add(new Question(
                 1,
                 "What is the size of int in Java?",
-                Arrays.asList("8 bits", "16 bits", "32 bits", "64 bits"),
+                new String[]{"8 bits", "16 bits", "32 bits", "64 bits"},
                 2
         ));
 
         questions.add(new Question(
                 2,
                 "Which keyword is used to inherit a class in Java?",
-                Arrays.asList("implement", "extends", "inherits", "super"),
+                new String[]{"implement", "extends", "inherits", "super"},
                 1
         ));
 
         questions.add(new Question(
                 3,
                 "Which collection does not allow duplicate elements?",
-                Arrays.asList("List", "Set", "Map", "Queue"),
+                new String[]{"List", "Set", "Map", "Queue"},
                 1
         ));
 
         questions.add(new Question(
                 4,
                 "Which method is the entry point of a Java application?",
-                Arrays.asList("start()", "run()", "main()", "init()"),
+                new String[]{"start()", "run()", "main()", "init()"},
                 2
         ));
 
         questions.add(new Question(
                 5,
                 "Which of these is not a Java primitive type?",
-                Arrays.asList("int", "char", "String", "boolean"),
+                new String[]{"int", "char", "String", "boolean"},
                 2
         ));
 
         questions.add(new Question(
                 6,
                 "Which keyword is used to create an object?",
-                Arrays.asList("new", "this", "super", "create"),
+                new String[]{"new", "this", "super", "create"},
                 0
         ));
 
         questions.add(new Question(
                 7,
                 "Which package contains the Collections Framework?",
-                Arrays.asList("java.util", "java.lang", "java.io", "java.net"),
+                new String[]{"java.util", "java.lang", "java.io", "java.net"},
                 0
         ));
 
         questions.add(new Question(
                 8,
                 "Which statement is true about interfaces in Java?",
-                Arrays.asList(
+                new String[]{
                         "They can have instance fields",
                         "They support multiple inheritance of type",
                         "They cannot be implemented by classes",
                         "They must contain only default methods"
-                ),
+                },
                 1
         ));
 
         questions.add(new Question(
                 9,
                 "Which exception is thrown when dividing by zero (int)?",
-                Arrays.asList(
+                new String[]{
                         "NullPointerException",
                         "IllegalArgumentException",
                         "ArithmeticException",
                         "IndexOutOfBoundsException"
-                ),
+                },
                 2
         ));
 
         questions.add(new Question(
                 10,
                 "Which keyword prevents a class from being subclassed?",
-                Arrays.asList("final", "static", "const", "private"),
+                new String[]{"final", "static", "const", "private"},
                 0
         ));
 

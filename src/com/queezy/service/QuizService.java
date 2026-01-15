@@ -97,6 +97,10 @@ public class QuizService {
     public QuizStats getStats() {
         return stats;
     }
+
+    public String getCurrentQuizTitle() {
+        return currentQuizTitle;
+    }
 }
 
 

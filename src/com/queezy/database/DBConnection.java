@@ -1,4 +1,4 @@
-package database;
+package com.queezy.database;
 
 import java.sql.Connection;
 import java.sql.DriverManager;

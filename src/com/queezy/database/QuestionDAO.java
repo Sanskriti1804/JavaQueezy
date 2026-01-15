@@ -13,7 +13,7 @@ public class QuestionDAO {
         List<Question> questions = new ArrayList<>();
 
         try (
-                Connection con = database.DBConnection.getConnection();
+                Connection con = DBConnection.getConnection();
                 Statement stmt = con.createStatement();
                 ResultSet rs = stmt.executeQuery("SELECT * FROM questions")
         ) {
