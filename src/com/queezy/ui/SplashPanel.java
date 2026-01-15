@@ -5,12 +5,8 @@ import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.Timer;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.Image;
-import java.awt.RenderingHints;
+import java.awt.*;
+
 import com.queezy.AppFrame;
 import com.queezy.util.Assets;
 import com.queezy.util.Ui;
@@ -35,30 +31,26 @@ public class SplashPanel extends JPanel {
         JPanel center = new JPanel();
         center.setOpaque(false);
 
-        JLabel logoLabel = new JLabel(logoIcon);
+        int logoWidth = 520;  // change width here
+        int logoHeight = 520; // change height here
+        Image scaledLogo = logoIcon.getImage().getScaledInstance(logoWidth, logoHeight, Image.SCALE_SMOOTH);
+
+
+        JLabel logoLabel = new JLabel(new ImageIcon(scaledLogo));
         logoLabel.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel title = new JLabel("Queezy");
-        title.setFont(Assets.primaryFont(28f));
-        title.setForeground(Color.WHITE);
-        title.setAlignmentX(CENTER_ALIGNMENT);
-
-        JLabel subtitle = Ui.mutedLabel("Smart quiz analytics for modern learners");
-        subtitle.setAlignmentX(CENTER_ALIGNMENT);
 
         center.add(javax.swing.Box.createVerticalGlue());
         center.add(logoLabel);
         center.add(javax.swing.Box.createVerticalStrut(18));
-        center.add(title);
         center.add(javax.swing.Box.createVerticalStrut(6));
-        center.add(subtitle);
         center.add(javax.swing.Box.createVerticalGlue());
 
         add(center, BorderLayout.CENTER);
     }
 
     public void startAutoTransition() {
-        Timer timer = new Timer(2200, e -> appFrame.showScreen(AppFrame.SCREEN_LOGIN));
+        Timer timer = new Timer(5200, e -> appFrame.showScreen(AppFrame.SCREEN_LOGIN));
         timer.setRepeats(false);
         timer.start();
     }
