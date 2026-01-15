@@ -16,6 +16,9 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Image;
 import java.awt.RenderingHints;
+import java.awt.Font;
+import java.awt.Dimension;
+
 import com.queezy.AppFrame;
 import com.queezy.util.Assets;
 import com.queezy.util.Ui;
@@ -34,72 +37,100 @@ public class LoginPanel extends JPanel {
         setLayout(new BorderLayout());
         setOpaque(false);
 
+        // Background image
         ImageIcon bgIcon = Assets.loadBackgroundGraph();
         if (bgIcon != null) {
             this.bgImage = bgIcon.getImage();
         }
 
-        JPanel rightCard = new JPanel();
-        rightCard.setOpaque(false);
-        rightCard.setLayout(new BorderLayout());
+        // Center wrapper
+        JPanel centerWrapper = new JPanel();
+        centerWrapper.setOpaque(false);
+        centerWrapper.setLayout(new BorderLayout());
 
-        JPanel content = new JPanel();
-        content.setOpaque(true);
-        content.setBackground(new Color(18, 20, 36, 220));
-        content.setBorder(BorderFactory.createEmptyBorder(24, 28, 24, 28));
-        content.setLayout(new BoxLayout(content, BoxLayout.Y_AXIS));
+        // Brown card with padding around it
+        JPanel card = new JPanel();
+        card.setOpaque(true);
+        card.setBackground(new Color(181, 140, 99, 220)); // soft brown
+        card.setBorder(BorderFactory.createEmptyBorder(50, 60, 50, 60)); // padding all around
+        card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
 
-        JLabel heading = Ui.titleLabel("Welcome back");
-        JLabel sub = Ui.subtitleLabel("Log in to view your quiz performance");
+        // Heading
+        JLabel heading = new JLabel("WELCOME");
+        heading.setFont(heading.getFont().deriveFont(Font.BOLD, 36f));
+        heading.setForeground(new Color(0, 0, 0, 200)); // slightly lighter black
+        heading.setAlignmentX(CENTER_ALIGNMENT);
 
-        content.add(heading);
-        content.add(Box.createVerticalStrut(4));
-        content.add(sub);
-        content.add(Box.createVerticalStrut(18));
+        card.add(heading);
+        card.add(Box.createVerticalStrut(40));
 
-        JLabel usernameLabel = Ui.mutedLabel("Username");
-        usernameField = Ui.textField();
-        Ui.setPreferredHeight(usernameField, 38);
+        // Username label + field
+        JLabel usernameLabel = new JLabel("USERNAME");
+        usernameLabel.setFont(usernameLabel.getFont().deriveFont(Font.BOLD, 18f));
+        usernameLabel.setForeground(new Color(101, 67, 33)); // dark brown
+        usernameLabel.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel nameLabel = Ui.mutedLabel("Name");
-        nameField = Ui.textField();
-        Ui.setPreferredHeight(nameField, 38);
+        usernameField = new JTextField();
+        usernameField.setMaximumSize(new Dimension(250, 40));
+        usernameField.setBackground(new Color(245, 240, 230)); // light skin/off-white
+        usernameField.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel passwordLabel = Ui.mutedLabel("Password");
-        passwordField = Ui.passwordField();
-        Ui.setPreferredHeight(passwordField, 38);
+        // Name label + field
+        JLabel nameLabel = new JLabel("NAME");
+        nameLabel.setFont(nameLabel.getFont().deriveFont(Font.BOLD, 18f));
+        nameLabel.setForeground(new Color(101, 67, 33));
+        nameLabel.setAlignmentX(CENTER_ALIGNMENT);
 
-        JButton loginButton = Ui.primaryButton("Login");
+        nameField = new JTextField();
+        nameField.setMaximumSize(new Dimension(250, 40));
+        nameField.setBackground(new Color(245, 240, 230));
+        nameField.setAlignmentX(CENTER_ALIGNMENT);
+
+        // Password label + field
+        JLabel passwordLabel = new JLabel("PASSWORD");
+        passwordLabel.setFont(passwordLabel.getFont().deriveFont(Font.BOLD, 18f));
+        passwordLabel.setForeground(new Color(101, 67, 33));
+        passwordLabel.setAlignmentX(CENTER_ALIGNMENT);
+
+        passwordField = new JPasswordField();
+        passwordField.setMaximumSize(new Dimension(250, 40));
+        passwordField.setBackground(new Color(245, 240, 230));
+        passwordField.setAlignmentX(CENTER_ALIGNMENT);
+
+        // Login button
+        JButton loginButton = new JButton("LOGIN");
+        loginButton.setFont(loginButton.getFont().deriveFont(Font.BOLD, 20f)); // bigger button
+        loginButton.setBackground(new Color(101, 67, 33)); // dark brown
+        loginButton.setForeground(Color.WHITE);
+        loginButton.setFocusPainted(false);
+        loginButton.setMaximumSize(new Dimension(200, 45));
+        loginButton.setAlignmentX(CENTER_ALIGNMENT);
         loginButton.addActionListener(e -> validateAndLogin());
 
-        content.add(usernameLabel);
-        content.add(Box.createVerticalStrut(4));
-        content.add(usernameField);
-        content.add(Box.createVerticalStrut(10));
+        // Add all components to card
+        card.add(usernameLabel);
+        card.add(Box.createVerticalStrut(8));
+        card.add(usernameField);
+        card.add(Box.createVerticalStrut(20));
 
-        content.add(nameLabel);
-        content.add(Box.createVerticalStrut(4));
-        content.add(nameField);
-        content.add(Box.createVerticalStrut(10));
+        card.add(nameLabel);
+        card.add(Box.createVerticalStrut(8));
+        card.add(nameField);
+        card.add(Box.createVerticalStrut(20));
 
-        content.add(passwordLabel);
-        content.add(Box.createVerticalStrut(4));
-        content.add(passwordField);
-        content.add(Box.createVerticalStrut(18));
+        card.add(passwordLabel);
+        card.add(Box.createVerticalStrut(8));
+        card.add(passwordField);
+        card.add(Box.createVerticalStrut(30));
 
-        content.add(loginButton);
+        card.add(loginButton);
 
-        rightCard.add(Box.createVerticalGlue(), BorderLayout.NORTH);
-        rightCard.add(content, BorderLayout.CENTER);
-        rightCard.add(Box.createVerticalGlue(), BorderLayout.SOUTH);
+        // Center card vertically
+        centerWrapper.add(Box.createVerticalGlue(), BorderLayout.NORTH);
+        centerWrapper.add(card, BorderLayout.CENTER);
+        centerWrapper.add(Box.createVerticalGlue(), BorderLayout.SOUTH);
 
-        JPanel rightWrapper = new JPanel();
-        rightWrapper.setOpaque(false);
-        rightWrapper.setLayout(new BorderLayout());
-        rightWrapper.setBorder(BorderFactory.createEmptyBorder(40, 40, 40, 80));
-        rightWrapper.add(rightCard, BorderLayout.CENTER);
-
-        add(rightWrapper, BorderLayout.EAST);
+        add(centerWrapper, BorderLayout.CENTER); // center everything
     }
 
     public void clearFields() {
@@ -123,7 +154,6 @@ public class LoginPanel extends JPanel {
             return;
         }
 
-        // Basic validation only; accept any non-empty credentials
         appFrame.onLoginSuccess(username, name);
     }
 
@@ -136,12 +166,10 @@ public class LoginPanel extends JPanel {
         if (bgImage != null) {
             g2.drawImage(bgImage, 0, 0, getWidth(), getHeight(), null);
         } else {
-            g2.setColor(Ui.COLOR_BG);
+            g2.setColor(new Color(245, 240, 230, 0)); // transparent, background visible
             g2.fillRect(0, 0, getWidth(), getHeight());
         }
 
         g2.dispose();
     }
 }
-
-
