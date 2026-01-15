@@ -64,22 +64,32 @@ public class QuizPanel extends JPanel {
         top.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));
 
         lblTitle = Ui.titleLabel("Java Basics Quiz");
+        lblTitle.setFont(lblTitle.getFont().deriveFont(26f)); // slightly bigger
+        lblTitle.setForeground(Color.BLACK); // black title
         top.add(lblTitle, BorderLayout.WEST);
 
-        JPanel progressPanel = new JPanel();
-        progressPanel.setOpaque(false);
-        progressPanel.setLayout(new BoxLayout(progressPanel, BoxLayout.Y_AXIS));
-
-        lblProgressText = Ui.subtitleLabel("Question 1 / 10");
         progressBar = new JProgressBar();
-        progressBar.setForeground(Ui.COLOR_PRIMARY);
-        progressBar.setBackground(new Color(30, 32, 48));
+        progressBar.setForeground(new Color(101, 67, 33)); // dark brown
+        progressBar.setBackground(new Color(245, 230, 210)); // light brown
+        progressBar.setBorder(BorderFactory.createLineBorder(new Color(181, 140, 99)));
+        progressBar.setPreferredSize(new Dimension(Integer.MAX_VALUE, 18)); // full width
+        progressBar.setAlignmentX(LEFT_ALIGNMENT);
 
-        progressPanel.add(lblProgressText);
-        progressPanel.add(Box.createVerticalStrut(4));
-        progressPanel.add(progressBar);
+        lblProgressText = new JLabel("Question 1 / 10");
+        lblProgressText.setFont(Assets.primaryFont(14f));
+        lblProgressText.setForeground(new Color(50, 30, 10));
+        lblProgressText.setAlignmentX(LEFT_ALIGNMENT);
 
-        top.add(progressPanel, BorderLayout.EAST);
+// Wrap progress text + bar in a panel to stack vertically
+        JPanel progressWrapper = new JPanel();
+        progressWrapper.setLayout(new BoxLayout(progressWrapper, BoxLayout.Y_AXIS));
+        progressWrapper.setOpaque(false);
+        progressWrapper.add(lblProgressText);
+        progressWrapper.add(Box.createVerticalStrut(4));
+        progressWrapper.add(progressBar);
+        progressWrapper.setAlignmentX(LEFT_ALIGNMENT);
+
+//
 
         // Center card with question & options
         JPanel center = new JPanel();
@@ -89,10 +99,15 @@ public class QuizPanel extends JPanel {
 
         JPanel card = Ui.cardPanel();
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
+        card.setBackground(new Color(245, 230, 210)); // light brown shade
+        card.setBorder(BorderFactory.createEmptyBorder(24, 24, 24, 24)); // padding all around
+
+        card.add(progressWrapper);
+        card.add(Box.createVerticalStrut(18));
 
         lblQuestion = new JLabel("Question text will appear here");
-        lblQuestion.setFont(Assets.primaryFont(18f));
-        lblQuestion.setForeground(Ui.COLOR_TEXT);
+        lblQuestion.setFont(Assets.primaryFont(20f)); // bigger font
+        lblQuestion.setForeground(new Color(50, 30, 10)); // dark brown
         lblQuestion.setAlignmentX(LEFT_ALIGNMENT);
 
         card.add(lblQuestion);
@@ -100,14 +115,14 @@ public class QuizPanel extends JPanel {
 
         for (int i = 0; i < optionButtons.length; i++) {
             JToggleButton btn = new JToggleButton("Option " + (i + 1));
-            btn.setFont(Assets.primaryFont(14f));
-            btn.setForeground(Ui.COLOR_TEXT);
-            btn.setBackground(new Color(25, 27, 42));
+            btn.setFont(Assets.primaryFont(16f)); // bigger
+            btn.setForeground(new Color(50, 30, 10)); // dark brown
+            btn.setBackground(new Color(230, 210, 180)); // light brown/off-white
             btn.setFocusPainted(false);
             btn.setOpaque(true);
             btn.setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createLineBorder(new Color(60, 70, 100)),
-                    BorderFactory.createEmptyBorder(8, 12, 8, 12)
+                    BorderFactory.createLineBorder(new Color(150, 100, 50)), // brown border
+                    BorderFactory.createEmptyBorder(10, 16, 10, 16) // padding inside button
             ));
             btn.setHorizontalAlignment(JToggleButton.LEFT);
 
@@ -117,10 +132,14 @@ public class QuizPanel extends JPanel {
             optionButtons[i] = btn;
             optionGroup.add(btn);
             card.add(btn);
-            card.add(Box.createVerticalStrut(10));
+            card.add(Box.createVerticalStrut(12));
         }
 
         submitButton = Ui.primaryButton("Submit & Next");
+        submitButton.setFont(submitButton.getFont().deriveFont(18f)); // bigger
+        submitButton.setBackground(new Color(101, 67, 33)); // dark brown
+        submitButton.setForeground(Color.WHITE);
+        submitButton.setMaximumSize(new Dimension(220, 50));
         submitButton.setAlignmentX(LEFT_ALIGNMENT);
         submitButton.addActionListener(e -> onSubmit());
 
@@ -147,22 +166,21 @@ public class QuizPanel extends JPanel {
     }
 
     private void onOptionSelected(int selectedIndex) {
-        // Visual feedback: bold selected, reset others
         for (int i = 0; i < optionButtons.length; i++) {
             JToggleButton btn = optionButtons[i];
             if (i == selectedIndex && btn.isSelected()) {
-                btn.setFont(Assets.primaryFont(14f).deriveFont(java.awt.Font.BOLD));
-                btn.setBackground(new Color(40, 44, 70));
+                btn.setFont(Assets.primaryFont(16f).deriveFont(java.awt.Font.BOLD));
+                btn.setBackground(new Color(200, 180, 150));
                 btn.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(Ui.COLOR_PRIMARY, 2),
-                        BorderFactory.createEmptyBorder(8, 12, 8, 12)
+                        BorderFactory.createLineBorder(new Color(120, 80, 40), 2),
+                        BorderFactory.createEmptyBorder(10, 16, 10, 16)
                 ));
             } else {
-                btn.setFont(Assets.primaryFont(14f));
-                btn.setBackground(new Color(25, 27, 42));
+                btn.setFont(Assets.primaryFont(16f));
+                btn.setBackground(new Color(230, 210, 180));
                 btn.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(new Color(60, 70, 100)),
-                        BorderFactory.createEmptyBorder(8, 12, 8, 12)
+                        BorderFactory.createLineBorder(new Color(150, 100, 50)),
+                        BorderFactory.createEmptyBorder(10, 16, 10, 16)
                 ));
             }
         }
@@ -190,18 +208,16 @@ public class QuizPanel extends JPanel {
         boolean correct = quizService.submitAnswer(selectedIndex);
 
         if (!quizService.hasNextQuestion()) {
-            // Last question: finish quiz and go to dashboard
             QuizResult result = quizService.finishQuiz();
             appFrame.onQuizFinished(result);
         } else {
-            // Go to next question
             optionGroup.clearSelection();
             for (JToggleButton btn : optionButtons) {
-                btn.setFont(Assets.primaryFont(14f));
-                btn.setBackground(new Color(25, 27, 42));
+                btn.setFont(Assets.primaryFont(16f));
+                btn.setBackground(new Color(230, 210, 180));
                 btn.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(new Color(60, 70, 100)),
-                        BorderFactory.createEmptyBorder(8, 12, 8, 12)
+                        BorderFactory.createLineBorder(new Color(150, 100, 50)),
+                        BorderFactory.createEmptyBorder(10, 16, 10, 16)
                 ));
             }
             updateUiForCurrentQuestion();
@@ -219,11 +235,11 @@ public class QuizPanel extends JPanel {
             String text = i < options.length ? options[i] : "";
             optionButtons[i].setText(text);
             optionButtons[i].setSelected(false);
-            optionButtons[i].setFont(Assets.primaryFont(14f));
-            optionButtons[i].setBackground(new Color(25, 27, 42));
+            optionButtons[i].setFont(Assets.primaryFont(16f));
+            optionButtons[i].setBackground(new Color(230, 210, 180));
             optionButtons[i].setBorder(BorderFactory.createCompoundBorder(
-                    BorderFactory.createLineBorder(new Color(60, 70, 100)),
-                    BorderFactory.createEmptyBorder(8, 12, 8, 12)
+                    BorderFactory.createLineBorder(new Color(150, 100, 50)),
+                    BorderFactory.createEmptyBorder(10, 16, 10, 16)
             ));
         }
 
@@ -251,5 +267,3 @@ public class QuizPanel extends JPanel {
         g2.dispose();
     }
 }
-
-
