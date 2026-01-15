@@ -1,35 +1,37 @@
 package com.queezy.model;
 
-import java.util.List;
-
 public class Question {
-    private final int id;
-    private final String text;
-    private final List<String> options;
-    private final int correctIndex;
 
-    public Question(int id, String text, List<String> options, int correctIndex) {
+    private int id;
+    private String question;
+    private String[] options;
+    private int correctOption;
+
+    public Question(int id, String question, String[] options, int correctOption) {
         this.id = id;
-        this.text = text;
+        this.question = question;
         this.options = options;
-        this.correctIndex = correctIndex;
+        this.correctOption = correctOption;
     }
 
     public int getId() {
         return id;
     }
 
-    public String getText() {
-        return text;
+    public String getQuestion() {
+        return question;
     }
 
-    public List<String> getOptions() {
+    public String[] getOptions() {
         return options;
     }
 
+    public int getCorrectOption() {
+        return correctOption;
+    }
+
+    // ✅ ADD THIS
     public int getCorrectIndex() {
-        return correctIndex;
+        return correctOption;
     }
 }
-
-
