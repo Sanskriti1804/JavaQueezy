@@ -31,8 +31,8 @@ public class SplashPanel extends JPanel {
         JPanel center = new JPanel();
         center.setOpaque(false);
 
-        int logoWidth = 520;  // change width here
-        int logoHeight = 520; // change height here
+        int logoWidth = 520;
+        int logoHeight = 520;
         Image scaledLogo = logoIcon.getImage().getScaledInstance(logoWidth, logoHeight, Image.SCALE_SMOOTH);
 
 

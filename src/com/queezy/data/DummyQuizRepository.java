@@ -5,18 +5,10 @@ import com.queezy.model.Question;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * In-memory dummy implementation of QuizRepository.
- *
- * Replace this with a MySQL-backed implementation later by:
- *  - Creating a class like MySqlQuizRepository that implements QuizRepository
- *  - Wiring it into QuizService instead of this dummy class
- */
 public class DummyQuizRepository implements QuizRepository {
 
     @Override
     public List<Question> loadQuestions(String quizId) {
-        // Ignore quizId for now; return a fixed set of 10 questions
         List<Question> questions = new ArrayList<>();
 
         questions.add(new Question(

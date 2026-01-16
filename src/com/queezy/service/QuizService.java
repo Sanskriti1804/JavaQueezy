@@ -9,12 +9,6 @@ import com.queezy.model.QuizStats;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Application logic for running a quiz.
- *
- * This layer is independent from the UI so the same logic can be reused
- * if you later plug in a MySQL-backed repository or a different frontend.
- */
 public class QuizService {
 
     private final QuizRepository repository;
@@ -56,12 +50,6 @@ public class QuizService {
         return currentIndex < currentQuestions.size() - 1;
     }
 
-    /**
-     * Submit an answer for the current question.
-     *
-     * @param selectedIndex index of the selected option (0-based)
-     * @return true if the answer is correct, false otherwise
-     */
     public boolean submitAnswer(int selectedIndex) {
         Question q = getCurrentQuestion();
         if (q == null) return false;
@@ -75,11 +63,6 @@ public class QuizService {
         return correct;
     }
 
-    /**
-     * Finish the quiz and record the attempt in stats.
-     *
-     * @return a QuizResult summary of this attempt
-     */
     public QuizResult finishQuiz() {
         QuizResult result = new QuizResult(
                 currentQuizTitle,

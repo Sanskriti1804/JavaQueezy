@@ -38,7 +38,6 @@ public class DashboardPanel extends JPanel {
 
     private QuizResult lastResult;
 
-    // UI palette (brown theme)
     private static final Color BROWN_PRIMARY = new Color(141, 85, 65);
     private static final Color BROWN_ACCENT = new Color(119, 69, 50);
 
@@ -57,8 +56,7 @@ public class DashboardPanel extends JPanel {
             this.bgImage = bgIcon.getImage();
         }
 
-        /* ---------- TOP ---------- */
-        JPanel top = new JPanel(new BorderLayout());
+    JPanel top = new JPanel(new BorderLayout());
         top.setOpaque(false);
         top.setBorder(BorderFactory.createEmptyBorder(24, 32, 16, 32));
 
@@ -66,7 +64,7 @@ public class DashboardPanel extends JPanel {
         greetingLabel.setFont(Assets.primaryFont(32f).deriveFont(java.awt.Font.BOLD));
         greetingLabel.setForeground(Color.BLACK);
 
-        summaryLabel = Ui.subtitleLabel(""); // kept for functionality, not shown
+        summaryLabel = Ui.subtitleLabel("");
 
         top.add(greetingLabel, BorderLayout.WEST);
 
@@ -114,7 +112,6 @@ public class DashboardPanel extends JPanel {
         gbc.weighty = 1;
         center.add(mainCard, gbc);
 
-        /* ---------- BOTTOM ---------- */
         JPanel bottomBar = new JPanel(new FlowLayout(FlowLayout.CENTER));
         bottomBar.setOpaque(false);
         bottomBar.setBorder(BorderFactory.createEmptyBorder(0, 32, 24, 32));
@@ -130,7 +127,6 @@ public class DashboardPanel extends JPanel {
         add(center, BorderLayout.CENTER);
         add(bottomBar, BorderLayout.SOUTH);
 
-        // Dummy holders (functionality untouched)
         totalValueLabel = new JLabel();
         avgValueLabel = new JLabel();
         passValueLabel = new JLabel();
